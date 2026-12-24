@@ -350,7 +350,7 @@ Other measures  gap to the best ten closes at rate k;  k = usual speed + effort 
   }
   places();
   let rw = innerWidth; const ro = new ResizeObserver(() => { if (Math.abs(innerWidth - rw) > 8) { rw = innerWidth; const o = B.can(view); document.body.classList.toggle('over', o); if (['evidence', 'proof', 'you', 'stress', 'money', 'machines', 'supply', 'horizons', 'core'].includes(view)) VIEWS[view](); if (o) B.on ? B.touch() : open(); } }); ro.observe(document.body);
-  addEventListener('hashchange', () => { stop(); if (A.story && A.story.on && !/^#?(core)?$/.test(location.hash)) A.story.close(); show(); scrollTo(0, 0); });
+  addEventListener('hashchange', () => { if (/^#d=\d{8}/.test(location.hash)) return location.reload(); /* a shared plan, pasted over an open page */ stop(); if (A.story && A.story.on && !/^#?(core)?$/.test(location.hash)) A.story.close(); show(); scrollTo(0, 0); });
   A.start = () => { stop(); sim(); show(); }; A.redo = redo; A.show = show; A.places = places; A.placeUI = () => { if (![...$('place').options].some(q => q.value === S.place)) places(); else $('place').value = S.place; };
   window.OH_STATE = S;
 })();
