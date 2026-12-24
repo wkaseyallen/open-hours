@@ -22,6 +22,11 @@ def text(g, i): return g.evaluate(f"document.getElementById('{i}').textContent.t
 def fits(g): return g.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
 
 
+def free(g, w):  # every button and link that shows can be pressed: nothing lies over its middle
+    L = g.evaluate('''() => [...document.querySelectorAll('.room button, .room a, .top button, .top a, .room input')].filter(b => { const r = b.getBoundingClientRect(), s = getComputedStyle(b); return r.width > 4 && r.height > 4 && s.visibility !== 'hidden' && s.pointerEvents !== 'none' && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && !b.closest('[hidden]') }).map(b => { const r = b.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e && (b.contains(e) || e.contains(b) && e.closest('label')) ? '' : (b.id || b.dataset.hour || b.dataset.rm || b.textContent.trim().slice(0, 24)) + ' under ' + (e ? e.tagName + '#' + e.id + '.' + e.className : 'nothing') }).filter(Boolean)''')
+    ok(f'nothing covers a button at {w}', not L, L[:4])
+
+
 with sync_playwright() as p:
     b = p.chromium.launch(args=GL)
     # first visit: one question, then the room
@@ -51,6 +56,10 @@ with sync_playwright() as p:
     ok('nobody is left at the wrong end', g.evaluate("document.documentElement.lang") == 'en'); c.close()
     # a phone
     c, g = page(b, 390, 844, has_touch=True, is_mobile=True); g.goto(URL + '#d=33000000&at=Austin, Texas'); g.wait_for_function("window.OHA&&OHA.room&&OHA.room.now", timeout=30000); g.wait_for_timeout(1500); ok('phone: no sideways scroll', fits(g)); g.tap('[data-tw=care] [data-f="2"]'); g.wait_for_timeout(700); ok('phone: a tap sets the floor', g.evaluate('OHA.room.v[2]') == 2, g.evaluate('OHA.room.v.join("")')); ok('phone: buttons are big enough', g.evaluate("Math.min(...[...document.querySelectorAll('.tw .fl b')].map(e=>e.getBoundingClientRect().height))") >= 30); c.close(); b.close()
+    # every button can be pressed, over the real town, on wide, small and tall windows, by evening and by day
+    b = p.chromium.launch(args=GL); c, g = page(b, 1440, 810); g.goto(URL + '#d=33333333&at=Franklin, Indiana'); g.wait_for_function("window.OHA&&OHA.real&&OHA.real.on&&OHA.room.now", timeout=60000); g.wait_for_timeout(2500)
+    for w, h in [(1440, 810), (1024, 768), (1918, 1990)]: g.set_viewport_size(dict(width=w, height=h)); g.wait_for_timeout(2500); free(g, f'{w} x {h}')
+    g.set_viewport_size(dict(width=1280, height=720)); g.wait_for_timeout(1500); g.click('#rmW button[data-hour]'); g.wait_for_timeout(1500); ok('daylight', g.evaluate('OHA.real.time') == 'day'); free(g, '1280 x 720 by day'); g.click('#rmW button[data-hour]'); g.wait_for_timeout(800); ok('and evening again', g.evaluate('OHA.real.time') == 'evening'); c.close(); b.close()
     # a computer without 3D
     b = p.chromium.launch(args=['--disable-gpu', '--disable-3d-apis']); c, g = page(b, 1280, 720); g.goto(URL); g.wait_for_function("document.body.classList.contains('ready')", timeout=30000); g.fill('#hiI', 'Boise, Idaho'); g.wait_for_timeout(300); g.press('#hiI', 'Enter'); g.wait_for_timeout(900); g.click('[data-rm=full]'); g.wait_for_timeout(900); ok('works without 3D', text(g, 'rmN').isdigit(), text(g, 'rmN')); g.evaluate("location.hash='moves'"); g.wait_for_timeout(2500); ok('and so do the pages', g.evaluate("!document.getElementById('v-moves').hidden")); b.close()
 print(f'{done[0]} checks, {len(bad)} failed'); sys.exit(1 if bad else 0)

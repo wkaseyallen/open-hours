@@ -59,5 +59,5 @@
   function fail() { shut = true; bad = 'The photo of this town needs the internet, and it is blocked or off here.' + ((window.OH_PACK || []).length ? ' The real Franklin, Indiana came with the app.' : ''); load = 0; spot = null; job = null; if (X.on) A.go('map'); const l = $('kLine'); if (l) { l._h = ''; l.textContent = bad; } A.hud && A.hud(true); setTimeout(() => { bad = ''; }, 9000); }
   if (shut) { const h = document.querySelector('.hic'); if (h) h.textContent = 'The real view works here for Franklin in Indiana, New York City, Paris and Nairobi. The saved file on your computer shows every town. Your job stays on this computer.'; }
   async function example(n) { const f = window.OH_PACK[n || 0].at, t = PL.find(f.full)[0]; if (t) { A.goFind(t); await new Promise(r => setTimeout(r, 400)); } X.open(); }
-  document.addEventListener('click', e => { const b = e.target.closest('[data-real],[data-hour]'); if (!b) return; if (b.dataset.hour) return X.hour(b.dataset.hour); b.dataset.real === 'up' ? A.go('map') : b.dataset.real === 'pack' ? example(+b.dataset.n) : X.open(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-real],button[data-hour]'); if (!b) return; if (b.dataset.hour) return X.hour(b.dataset.hour); b.dataset.real === 'up' ? A.go('map') : b.dataset.real === 'pack' ? example(+b.dataset.n) : X.open(); });
 })();
