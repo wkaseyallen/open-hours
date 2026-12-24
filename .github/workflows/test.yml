@@ -1,0 +1,30 @@
+# Runs every check on every change: the engine, its Python twin, the job model, the money model, the interface.
+name: tests
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: node tests/test.js
+      - run: node tests/work.js
+      - run: node tests/money.js
+      - run: node tests/api.mjs
+      - run: node tests/pack.js
+      - run: pip install numpy && python tests/compare.py && python tests/work_compare.py && python tests/money_compare.py
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund && node build.js
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
+      - run: (python -m http.server 8250 -d dist &) && sleep 2 && python tests/room.py
