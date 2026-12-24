@@ -1,0 +1,16 @@
+/* your own film */
+.story{position:absolute;inset:0;z-index:8}.story[hidden]{display:none}.story canvas{position:absolute;inset:0;width:100%;height:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stb{position:absolute;right:26px;top:20px;display:flex;gap:8px}.ste{position:absolute;left:max(6.1vw,24px);bottom:9vh;display:flex;flex-wrap:wrap;gap:10px}.ste[hidden]{display:none}.ste .btn{height:52px;padding:0 24px;font-size:18px}
+#stBar{position:absolute;left:0;bottom:0;height:2px;width:0;background:#fff}
+body.story .top,body.story :is(.crumbs,.head,.side,.hzw,.views,.hello,#note){visibility:hidden}body.story .stage{height:100%}
+.hif.two{flex-direction:column;align-items:stretch;gap:14px;width:min(430px,86vw)}.hif.two label{position:relative;display:block}.hif.two span{display:block;font-size:17px;color:#d5e0e4;margin:0 0 7px}.hif.two input{width:100%;box-sizing:border-box}.hif.two .btn{height:56px;border-radius:28px;background:#f1f5f6;color:#050708;font-weight:600;font-size:19px;margin-top:4px}
+.hic{max-width:430px;font-size:15px!important;margin:12px 0 18px!important;color:#9fb0b8!important}
+@media(min-width:901px){.hello h1{font-size:78px!important}.hello p{font-size:20px!important;margin:16px 0 20px!important}.hello{padding-bottom:0!important}.hello .hic{font-size:14.5px!important;margin:10px 0 14px!important}.hif.two input{height:50px!important}.hif.two .btn{height:52px!important}.hif.two{gap:11px}}
+body.story .world::before,body.story .world::after{display:none!important}
+.ste .btn:not(.pri){background:#05080ac0;color:#fff;border:1px solid #ffffff55;font-weight:500}
+@media(min-width:901px){body[data-view=core] .foot{display:none}}
+#hiJS{position:static;margin-top:8px;border-radius:16px}#hiJS button{padding:9px 18px;font-size:15.5px}
+#hiF:has(#hiJS:not([hidden]))~.hic,#hiF:has(#hiJS:not([hidden]))~.hin{display:none}
+@media(max-height:860px){.cf.opt{display:none}}.cf.pr{margin:8px 0 12px;color:#cfd9dd}
+@media(max-height:800px) and (min-width:901px){.lk a:nth-child(n+5){display:none}}

@@ -1,0 +1,8 @@
+// Step 1 of 2: shapes and towns out of the npm packages us-atlas (US Census), world-atlas (Natural Earth), all-the-cities (GeoNames, CC BY 4.0) and zipcodes. Run with NODE_PATH set to where they are installed.
+const fs = require('fs'), T = require('topojson-client'), Q = require('topojson-simplify'), O = process.argv[2] || '/tmp/places/'; fs.mkdirSync(O, { recursive: true });
+const u = require('us-atlas/counties-10m.json'); fs.writeFileSync(O + 'counties.geojson', JSON.stringify(T.feature(u, u.objects.counties)));
+{ const p = Q.presimplify(u), s = Q.simplify(p, 0.0002), q = T.quantize(Q.filter(s, Q.filterAttached(s)), 1e4); fs.writeFileSync(O + 'us.topo.json', JSON.stringify(q)); console.log('us topo KB', JSON.stringify(q).length / 1024 | 0); }
+const w = require('world-atlas/countries-50m.json'); fs.writeFileSync(O + 'world.geojson', JSON.stringify(T.feature(w, w.objects.countries)));
+{ const p = Q.presimplify(w), s = Q.simplify(p, 0.02), q = T.quantize(Q.filter(s, Q.filterAttached(s)), 1e4), m = T.mesh(q, q.objects.countries, (a, b) => a !== b); fs.writeFileSync(O + 'world.lines.json', JSON.stringify(m.coordinates.map(l => l.map(c => [+c[0].toFixed(2), +c[1].toFixed(2)])))); console.log('world lines KB', fs.statSync(O + 'world.lines.json').size / 1024 | 0); }
+fs.writeFileSync(O + 'towns.json', JSON.stringify(require('all-the-cities').map(c => [c.name, c.country, c.adminCode, c.population, ...c.loc.coordinates, c.featureCode])));
+const z = require('zipcodes').codes; fs.writeFileSync(O + 'zips.json', JSON.stringify(Object.values(z).filter(c => c.country === 'US').map(c => [c.zip, c.city, c.state, c.longitude, c.latitude])));

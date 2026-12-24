@@ -1,0 +1,5 @@
+node_modules/
+dist/
+Open Hours.html
+__pycache__/
+package-lock.json

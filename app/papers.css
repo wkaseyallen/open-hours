@@ -1,0 +1,50 @@
+/* Papers: controls on the dark page, sheets of white paper below. Sizes on paper are relative, so a sheet can be printed smaller. */
+.ppw{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:22px}.ppw .kick{font-size:16px;min-width:84px}.ppw[hidden]{display:none}.ppw+.ppw{margin-top:10px}
+.ppd{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:0 26px;margin-top:20px}.ppd button{border:0;border-top:1px solid var(--hair);background:none;color:#cfdade;text-align:left;padding:11px 0 12px;font-size:17px;line-height:1.25;min-height:46px;position:relative}.ppd button b{font-weight:500}.ppd button:hover{color:#fff}.ppd button[aria-pressed=true]{color:#fff;border-top-color:#fff}.ppd button[aria-pressed=true]::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:#f1f5f6}
+.ppbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:34px;max-width:900px}.ppbar .row{margin:0;gap:8px}.ppbar .btn{padding:8px 15px;min-height:42px;font-size:16px}
+.ppnote{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;max-width:900px;margin-top:14px;font-size:15.5px;color:var(--mut)}.ppnote label{display:flex;gap:10px;align-items:center}.ppnote label[hidden]{display:none}.ppnote .field{min-height:38px;padding:5px 11px;width:min(280px,60vw);color:#fff}
+#ppN .chips{margin-top:24px}
+
+.pp{font-size:15.5px}.pp+.pp{margin-top:26px}
+.pp h1{text-wrap:balance}.pp.memo h1,.pp.bud h1,.pp.say h1,.pp.sign h1{font-size:2.3em;margin:.42em 0 .34em}.pp p+p{margin-top:.5em}.pp .pld{font-size:1.24em;line-height:1.36;margin-bottom:.7em}
+.pp .gap{background:#e9ecee;border-radius:2px;padding:.05em .28em;cursor:text;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:#333;outline-offset:1px}.pp .gap:hover{background:#d9dfe2}.pp .gap.fil{background:none;padding:0;color:inherit;border-bottom:1px dotted #777;border-radius:0}.pp .gap.fil:hover{background:#eef1f2}.pp .gap:focus{outline:2px solid #111;background:#fff}
+/* layout tables: the same in print and in Word */
+.pp .lay{width:100%;table-layout:fixed;border-collapse:collapse;font-size:1em;margin:.75em 0}.pp .lay td{text-align:left;white-space:normal;border:0;padding:0;vertical-align:top;color:#111;font-variant-numeric:normal}
+.pp .lay.bh{display:table;margin:0;font-size:.88em}.pp .lay.bh td{color:#555;border-bottom:1px solid #111;padding-bottom:.5em}.pp .lay.bh td.r{text-align:right}
+.pp .lay.to{margin:.6em 0 0;font-size:.95em}.pp .lay.to td{padding-right:1.4em}
+.pp .nums3{margin:.7em 0 .8em}.pp .lay.nums3 td{border-top:3px solid #111;padding:.6em 1.2em 0 0;border-right:1.2em solid #fff}.pp .lay.nums3 td:last-child{border-right:0;padding-right:0}.pp .nums3 b{display:block;font-size:2.25em;line-height:1;font-weight:500;letter-spacing:-.03em}.pp .nums3 b.s{font-size:1.65em;line-height:1.1}.pp .nums3 b .gap{font-size:.62em;letter-spacing:0}.pp .nums3 span:not(.gap){display:block;margin-top:.4em;font-size:.93em;line-height:1.3;color:#333}.pp .nums3 b span.gap{display:inline;margin:0}.pp .nums3 span .gap{display:inline;font-size:1em}
+.pp .lay.half td{padding-right:1.6em}.pp .lay.half td+td{padding:0 0 0 1.6em}.pp .half h2{margin-top:0}
+.pp .lay.year{margin:.3em 0 1em}.pp .lay.year td{border-top:1px solid #111;padding:.5em .8em 0 0;position:relative;font-size:.92em;line-height:1.32}.pp .lay.year td::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:#111}.pp .year b{display:block;font-weight:600;margin-bottom:.15em}
+.pp .lay.argue{background:#f1f2f3}.pp .lay.argue td{padding:.8em 1em .9em!important}.pp .argue p{font-size:.98em}
+.pp h2{font-size:1.16em;margin:1em 0 .3em}
+
+.pp.bill{font-size:16px;line-height:1.5}.pp.bill h1{text-align:center;font-size:1.9em;margin:.1em 0 .4em}.pp.bill .no,.pp.bill .en{text-align:center;margin-inline:auto}.pp.bill .no{margin-top:1.8em;color:#444}.pp.bill h2{font-size:1.06em;margin:1.5em 0 .35em}.pp.bill .su{margin:.45em 0 0;padding-left:2em;text-indent:-2em}.pp.bill .su i{font-style:normal;display:inline-block;width:2em;text-indent:0}.pp.bill .su.one{padding-left:0;text-indent:0}.warnl{border:1.5px solid #111;padding:.8em 1em}
+.pp .steps{width:auto;margin:.7em 0;font-size:.95em}.pp .steps th,.pp .steps td{border:1px solid #999!important;text-align:center!important;padding:.35em .6em!important;min-width:0}
+
+.pp .inp{max-width:560px;margin-top:.3em}.pp .inp th{white-space:normal}.pp .inp td{width:130px;font-weight:600}.pp .capn{font-size:.9em;color:#555;margin:.4em 0 0}
+.pp .out{table-layout:fixed}.pp .out th:first-child{width:36%}.pp .out thead th{text-align:right}.pp .out .alt th,.pp .out .alt td{color:#555}.pp .out .sum th,.pp .out .sum td{font-weight:600;border-top:1px solid #111;border-bottom:1px solid #111}.pp .out .mod th,.pp .out .mod td{color:#555;padding-top:1.1em}.pp .nil{color:#999}.pp .out+p{margin-top:.9em}
+.pp .lay.talk td{padding-bottom:.95em}.pp .lay.talk .tm{width:3.6em;color:#777;font-size:.95em;padding-top:.35em;font-variant-numeric:tabular-nums}.pp .talk p{font-size:1.32em;line-height:1.48}
+.pp .hard{border-left:0}
+.pp .names{table-layout:fixed;margin-top:1em}.pp .names th,.pp .names td{border:1px solid #888!important;text-align:left!important;padding:.55em .6em!important;height:2.5em}.pp .names th:nth-child(4),.pp .names td:nth-child(4){width:14%}
+
+/* paper: only the sheets, one page each except the legal text. The legal text carries its warning on every page */
+.pp.paper{width:688px}
+@page law{margin:20mm 21mm 19mm;@bottom-left{content:"Draft. A lawyer must check it before any vote.";font:400 8.5pt Barlow,Arial,sans-serif;color:#555}@bottom-right{content:counter(page);font:400 8.5pt Barlow,Arial,sans-serif;color:#555}}
+@page sheet{margin:11mm 13mm}
+@media print{
+  :root{color-scheme:light!important}
+  .pp{page:sheet;margin:0!important;break-after:page;font-size:calc(13.3px*var(--fit))}.pp:last-child{break-after:auto}.pp.bill{page:law;font-size:11.4pt}
+  .pp .gap,.pp .gap.fil{background:none;border:0;padding:0;color:#111}.pp .lay td,.pp .year td{border-color:#111}.pp .lay.bh td,.pp .nums3 span,.pp .out .alt th,.pp .out .alt td{color:#444!important}
+  .pp .lay td{border-bottom-width:0}.pp .lay.nums3 td{border-right-color:#fff!important;border-top-color:#111!important}.pp .lay.bh td{border-bottom:1px solid #111!important}.pp .lay.year td{border-top-color:#111!important}
+  .pp table{font-size:.94em}.pp .lay{font-size:1em}.pp .lay.bh{font-size:.88em}.pp .lay.to{font-size:.95em}
+  .pp.bill h2{break-after:avoid}.pp.bill .su{orphans:3;widows:3}.pp.bill section{break-inside:auto}.pp h1,.pp h2{color:#111!important}.pp tr{break-inside:avoid}
+  .ppsheets{display:block}#v-papers .cf{display:none}
+}
+@media screen and (max-width:900px){
+  .ppw .kick{flex-basis:100%}.ppd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px}.ppd button{font-size:16px}
+  .ppbar .seg{width:100%}.ppbar .row{width:100%}.ppbar .row .btn{flex:1 1 auto;padding-inline:10px}.ppnote label{flex-wrap:wrap}
+  .pp .lay:not(.bh):not(.talk),.pp .lay:not(.bh):not(.talk)>tbody,.pp .lay:not(.bh):not(.talk)>tbody>tr{display:block}.pp .lay:not(.bh):not(.talk)>tbody>tr>td{display:block;padding:0 0 .9em!important;border-right:0}
+  .pp .lay.nums3:not(.bh):not(.talk)>tbody>tr>td,.pp .lay.year:not(.bh):not(.talk)>tbody>tr>td{padding-top:.55em!important}.pp .lay.argue:not(.bh):not(.talk)>tbody>tr>td{padding:.7em 1em .3em!important}.pp .lay.talk{display:table}.pp .lay.talk .tm{width:2.9em}
+  .pp.memo h1,.pp.bud h1,.pp.say h1,.pp.sign h1{font-size:1.9em}.pp .out{table-layout:auto}.pp .out th:first-child{width:auto}.pp .names{table-layout:auto}.pp .inp{display:table!important}.pp .inp tbody th{min-width:0}
+  .pp .steps{display:block;overflow-x:auto}.pp .talk p{font-size:1.18em}
+}

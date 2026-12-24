@@ -1,0 +1,25 @@
+{
+  "name": "open-hours",
+  "version": "5.0.0",
+  "description": "An open-source economy lab for 168 countries",
+  "license": "MIT",
+  "scripts": {
+    "world": "esbuild world/index.js --bundle --minify --target=es2020 --outfile=world/world3d.js",
+    "build": "node build.js",
+    "start": "node build.js && python3 -m http.server 8250 -d dist",
+    "test": "node tests/test.js && node tests/work.js && node tests/money.js && node tests/pack.js && node tests/api.mjs && python3 tests/compare.py && python3 tests/work_compare.py && python3 tests/money_compare.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wkaseyallen/open-hours.git"
+  },
+  "homepage": "https://wkaseyallen.github.io/open-hours/",
+  "exports": {
+    ".": "./engine/index.mjs"
+  }
+}

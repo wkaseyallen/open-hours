@@ -1,0 +1,5 @@
+/* two small buttons inside the line you can type into */
+.vb{position:absolute;top:0;right:4px;width:38px;height:40px;border:0;background:none;color:#8a9aa2;display:grid;place-items:center;padding:0;border-radius:20px}.vb+.vb{right:42px}.vb svg{width:20px;height:20px}.vb:hover{color:#fff}.vb[aria-pressed=true]{color:#fff}.vb[aria-pressed=true]::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;background:#fff}
+.ask[data-vb="1"] input{padding-right:46px}.ask[data-vb="2"] input{padding-right:84px}
+@media(max-width:900px){.ask[data-vb]{position:relative}}
+@media print{.vb{display:none}}

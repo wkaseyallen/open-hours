@@ -1,0 +1,6 @@
+/* the real town */
+.rn{margin:6px 0 10px}.hrs{margin:0 0 10px;display:flex}.hrs button{flex:1}
+.rld{display:block;height:2px;background:#ffffff26;margin:4px 0 10px;max-width:300px}.rld i{display:block;height:100%;background:#fff;transition:width .5s}
+.btn.wide+.btn.wide{margin-top:8px}
+button.btn.wide{display:block;width:100%}.btn.pri{background:#f1f5f6;color:#050708;border-color:#f1f5f6;font-weight:600}.btn.pri:hover{background:#fff}
+.tx{background:none;border:0;padding:4px 0;color:#fff;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}

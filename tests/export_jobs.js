@@ -1,0 +1,6 @@
+// node tests/export_jobs.js [file] : every job and what the plan does to it, in one table for a spreadsheet. United States.
+const fs=require('fs'),E=require('../engine/engine.js'),W=require('../engine/work.js'),core=require('../data/core2025.json'),D=require('../data/work.json');
+const res=E.run(core,E.PLANS.open.L),r=W.run(res,'USA',{}),t=W.run(res,'USA',{fix:{train:1}}),Y=[2025,2030,2037,2047,2061],q=v=>/[",]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v,f=(v,d=0)=>v==null||!isFinite(v)?'':(+v).toFixed(d);
+const H=['code','job','people 2024','median pay 2024 (dollars)','years to learn',...Y.map(y=>'hours a week '+y),...Y.slice(1).map(y=>'people needed '+y),...Y.slice(2).flatMap(y=>['machines % '+y,'software % '+y,'people % '+y]),...Y.slice(1).map(y=>'people missing, training as usual '+y),'people missing, more training 2061'];
+const L=D.o.map((o,i)=>{const J=Y.map(y=>W.job(r,i,y));return[o[0],q(J[0].name),f(J[0].people),f(J[0].pay),f(J[0].years,1),...J.map(j=>f(j.hours,1)),...J.slice(1).map(j=>f(j.people)),...J.slice(2).flatMap(j=>[f(j.machine*100,1),f(j.software*100,1),f(j.human*100,1)]),...J.slice(1).map(j=>f(j.missing)),f(W.job(t,i,2061).missing)].join(',')});
+const out=process.argv[2]||'open-hours-jobs.csv';fs.writeFileSync(out,'\ufeff'+[H.map(q).join(','),...L].join('\n'));console.log(L.length+' jobs in '+out);

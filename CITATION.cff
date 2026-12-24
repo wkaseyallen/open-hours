@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use Open Hours, please cite it as below, and say which assumptions you changed."
+title: "Open Hours"
+version: "5.0"
+date-released: "2026-12-24"
+license: MIT
+type: software
+authors:
+  - name: "Open Hours contributors"
+abstract: "An open-source model of 168 countries, 50 US states and 3,142 US counties from 2025 to 2080. It asks when every home could live at least as well as today on 20 hours of paid work a week. It is a tool for thinking, not a forecast."
+keywords:
+  - working time
+  - economic model
+  - poverty
+  - automation
