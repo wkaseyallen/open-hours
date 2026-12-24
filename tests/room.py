@@ -14,7 +14,7 @@ def ok(name, v, note=''):
 
 def page(b, w, h, **k):
     c = b.new_context(viewport=dict(width=w, height=h), reduced_motion='reduce', **k); g = c.new_page()
-    g.on('pageerror', lambda e: ok('no error on the page', False, str(e)[:200])); g.on('console', lambda m: m.type == 'error' and not any(x in m.text for x in ('net::', '404', 'CORS policy', 'WebGL')) and ok('no error in the console', False, m.text[:200]))
+    g.on('pageerror', lambda e: ok('no error on the page', False, str(e)[:200])); g.on('console', lambda m: m.type == 'error' and not any(x in m.text for x in ('net::', '404', 'CORS policy', 'WebGL')) and (m.location or {}).get('url', URL).startswith(URL.rsplit('/', 1)[0]) and ok('no error in the console', False, m.text[:200]))
     return c, g
 
 

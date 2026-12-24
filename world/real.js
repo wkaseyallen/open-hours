@@ -40,7 +40,7 @@ q=m/2600.+.5;if(has.x>0.&&r<1300.)c=mix(c,textureGrad(p0,q,gx/2600.,gy/2600.).rg
 vec3 lin(vec3 c){c=pow(c,vec3(2.2));float g=dot(c,vec3(.3,.6,.1));return max(mix(vec3(g),c,1.28),0.)*.92;}
 vec3 lamp(vec2 w){vec2 q=vec2(w.x,-w.y)/4000.+.5;return (q.x<0.||q.y<0.||q.x>1.||q.y>1.)?vec3(0.):pow(texture2D(lmap,q).rgb,vec3(1.9))*lampG;}`;
 const image = (u, s) => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => no(new Error('no picture')); i.src = u; s && s.addEventListener('abort', () => { i.src = ''; no(new Error('stopped')); }); });
-const pool = async (jobs, n) => { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < jobs.length) { const j = jobs[i++]; try { await j(); } catch (e) { /* one missing piece is not a reason to stop */ } } })); };
+const pool = async (jobs, n) => { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < jobs.length) { const j = jobs[i++]; for (let t = 0; t < 3; t++) try { await j(); break; } catch (e) { /* a busy map server is asked again, a little later. One missing piece is not a reason to stop */ if (t > 1 || /stopped|abort/i.test((e && (e.name + e.message)) || '')) break; await new Promise(r => setTimeout(r, 500 * 3 ** t + Math.random() * 500)); } } })); };
 const breathe = () => new Promise(r => setTimeout(r, 0));
 const AMB = new THREE.Color('#ffab3d'), WHT = new THREE.Color('#dcecff');
 
@@ -110,7 +110,7 @@ export class Real {
   async streets(sig) {
     this.roads = []; const pois = []; try {
       const meta = await (await fetch(SOURCES.streets, { signal: sig })).json(), z = 14, R = NEAR / this.k, [ax, ay] = tileOf(this.X0 - R, this.Y0 + R, z).map(Math.floor), [bx, by] = tileOf(this.X0 + R, this.Y0 - R, z).map(Math.floor), jobs = [];
-      for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) jobs.push(async () => { const r = await fetch(meta.tiles[0].replace('{z}', z).replace('{x}', x).replace('{y}', y), { signal: sig }); if (!r.ok) return; const v = new VectorTile(new PbfReader(new Uint8Array(await r.arrayBuffer()))), pt = (e, p) => { const n = 2 ** z; return this.local(((x + p.x / e) / n - .5) * WORLD, (.5 - (y + p.y / e) / n) * WORLD); };
+      for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) jobs.push(async () => { const r = await fetch(meta.tiles[0].replace('{z}', z).replace('{x}', x).replace('{y}', y), { signal: sig }); if (r.status === 429 || r.status > 499) throw new Error('busy'); if (!r.ok) return; const v = new VectorTile(new PbfReader(new Uint8Array(await r.arrayBuffer()))), pt = (e, p) => { const n = 2 ** z; return this.local(((x + p.x / e) / n - .5) * WORLD, (.5 - (y + p.y / e) / n) * WORLD); };
         const L = v.layers.transportation; if (L) for (let i = 0; i < L.length; i++) { const f = L.feature(i), c = f.properties.class; if (f.type !== 2 || /rail|transit|path|track|ferry|construction/.test(c) || f.properties.brunnel === 'tunnel') continue; for (const l of f.loadGeometry()) { const P = l.map(p => pt(L.extent, p)); if (P.length > 1 && Math.hypot(P[0][0], P[0][1]) < 3600) this.roads.push({ c, p: P }); } }
         const Q = v.layers.poi; if (Q) for (let i = 0; i < Q.length; i++) { const f = Q.feature(i), q = f.properties; if (!q.name) continue; const p = pt(Q.extent, f.loadGeometry()[0][0]); pois.push({ n: q['name:en'] || q.name, c: q.class, s: q.subclass, r: q.rank || 99, x: p[0], z: p[1] }); } });
       await pool(jobs, 6);
